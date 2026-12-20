@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, AtSign, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
-import { company, images, isTBD } from "@/content/site";
+import { company, fleet, isTBD } from "@/content/site";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero, SectionHeading, Value } from "@/components/ui";
 
@@ -52,7 +52,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero photo={images.hero}
+      <PageHero photo={fleet.gallery[2]}
         eyebrow="Contact"
         title={<>Let’s talk <span className="text-accent">freight</span></>}
         intro="Questions about a shipment, our equipment or a regular transportation partnership? Reach out — you’ll hear back from the owners."

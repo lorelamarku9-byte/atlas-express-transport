@@ -72,9 +72,14 @@ export const images = {
     "/images/hero/atlas-trailer-on-the-road.webp",
   ),
   about: photo(
-    "Atlas Express truck",
-    "Atlas Express Transport truck with branded tarp",
-    "/images/fleet/atlas-tarped-trailer-city.webp",
+    "The Atlas Express fleet",
+    "Four black Atlas Express Transport trucks lined up at sunset",
+    "/images/fleet/atlas-fleet-lineup.webp",
+  ),
+  fleet: photo(
+    "The Atlas Express fleet",
+    "Four black Atlas Express Transport trucks lined up at sunset",
+    "/images/fleet/atlas-fleet-lineup.webp",
   ),
   intro: photo(
     "Machinery secured on a flatbed",
@@ -328,12 +333,12 @@ export const fleet = {
     "Direct driver / dispatcher communication",
   ],
   gallery: [
+    photo("The fleet", "Four Atlas Express trucks lined up at sunset", "/images/fleet/atlas-fleet-lineup.webp"),
     photo("On the road", "Atlas Express trailer with branded tarp on a tree-lined highway", "/images/hero/atlas-trailer-on-the-road.webp"),
     photo("Tarped load", "Atlas Express truck with tarped load", "/images/fleet/atlas-tarped-trailer-city.webp"),
     photo("Machinery securement", "Rotor shaft secured with straps and chains", "/images/cargo/rotor-shaft-flatbed.webp"),
     photo("Industrial robots", "Industrial robots secured on a flatbed", "/images/cargo/industrial-robots-flatbed.webp"),
     photo("Steel structure", "Curved steel structure on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
-    photo("Automation equipment", "Automation equipment loaded inside a plant", "/images/cargo/automation-equipment-load.webp"),
   ],
 };
 

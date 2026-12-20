@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
-import { company, fleet } from "@/content/site";
+import { company, fleet, images } from "@/content/site";
 import { FleetGallery } from "@/components/FleetGallery";
 import { Reveal } from "@/components/Reveal";
 import { CTASection, PageHero, PhotoBox, SectionHeading, Value } from "@/components/ui";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function FleetPage() {
   return (
     <>
-      <PageHero photo={fleet.gallery[1]}
+      <PageHero photo={images.fleet}
         eyebrow="Our fleet"
         title={<>{company.fleetSize} trucks. <span className="text-accent">One standard.</span></>}
         intro={fleet.summary}
