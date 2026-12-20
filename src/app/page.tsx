@@ -145,7 +145,7 @@ function Intro() {
           </div>
         </Reveal>
         <Reveal delay={150} className="relative">
-          <PhotoBox photo={images.intro} className="aspect-[4/5] w-full sm:aspect-[4/3] lg:aspect-[4/5]" />
+          <PhotoBox photo={images.intro} className="aspect-[4/3] w-full" sizes="(min-width: 1024px) 50vw, 100vw" />
           <div className="absolute -bottom-6 -left-4 hidden bg-accent px-6 py-5 text-white shadow-xl sm:block">
             <p className="display text-3xl">Macomb, MI</p>
             <p className="text-sm text-white/90">Proudly Michigan-based</p>

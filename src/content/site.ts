@@ -90,9 +90,9 @@ export const images = {
     "/images/fleet/atlas-fleet-lineup.webp",
   ),
   intro: photo(
-    "Machinery secured for transport",
-    "Industrial injection molding machine chained down on a trailer at a loading dock",
-    "/images/work/injection-molding-machine.webp",
+    "Process piping loaded for delivery",
+    "Process piping spools on an Atlas Express Conestoga trailer inside a large warehouse",
+    "/images/work/process-piping-conestoga.webp",
   ),
 };
 
