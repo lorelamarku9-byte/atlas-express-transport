@@ -29,7 +29,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "bg-ink/95 shadow-lg shadow-black/20 backdrop-blur" : "bg-transparent"
+        open ? "bg-ink" : scrolled ? "bg-ink/95 shadow-lg shadow-black/20 backdrop-blur" : "bg-transparent"
       }`}
     >
       <div className="container-x flex h-20 items-center justify-between gap-6">
@@ -87,7 +87,7 @@ export function Header() {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 top-20 bottom-0 bg-ink lg:hidden ${open ? "block" : "hidden"}`}
+        className={`fixed inset-x-0 top-20 h-[calc(100dvh-5rem)] overflow-y-auto bg-ink lg:hidden ${open ? "block" : "hidden"}`}
       >
         <nav aria-label="Mobile" className="container-x flex h-full flex-col py-8">
           <ul className="flex flex-col">
