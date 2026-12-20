@@ -46,7 +46,8 @@ export const company = {
     { label: "USDOT", value: "3851956", note: "U.S. DOT number" },
     { label: "MC", value: "1404318", note: "FMCSA motor carrier authority" },
   ],
-  foundedYear: 2020,
+  foundedYear: 2021,
+  foundedDate: "2021-02-08",
   instagram: "https://www.instagram.com/atlasexpresstransport/",
   instagramHandle: "@atlasexpresstransport",
   /** Shown only once, quietly, on the Fleet spec table. Update as the fleet grows. */
@@ -382,6 +383,70 @@ export const projects = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* Our Work: real loads hauled by Atlas Express                         */
+/* ------------------------------------------------------------------ */
+
+export const workCategories = ["Machinery & equipment", "Steel & fabrication", "Building materials", "Our fleet"] as const;
+export type WorkCategory = (typeof workCategories)[number];
+export type WorkPhoto = Photo & { src: string; category: WorkCategory; caption: string };
+
+const work = (file: string, category: WorkCategory, label: string, caption: string, alt: string): WorkPhoto => ({
+  src: `/images/work/${file}.webp`,
+  category,
+  label,
+  caption,
+  alt,
+});
+
+export const workGallery: WorkPhoto[] = [
+  work("injection-molding-machine", "Machinery & equipment", "Injection molding machine",
+    "A full-size injection molding machine chained down at the dock, with the Conestoga tarp rolled back for loading.",
+    "Yellow industrial injection molding machine chained on a trailer deck at a loading dock"),
+  work("process-piping-conestoga", "Machinery & equipment", "Process piping spools",
+    "Large process piping spools loaded inside the warehouse, ready for the Atlas Express Conestoga tarp to close.",
+    "White process piping spools on an Atlas Express Conestoga trailer inside a warehouse"),
+  work("piping-unloading-forklift", "Machinery & equipment", "Indoor delivery",
+    "Unloading piping with a forklift and crane inside the customer’s facility: the Conestoga rolls back for side and overhead access.",
+    "Red Atlas Express truck being unloaded by forklift and crane inside a large warehouse"),
+  work("machine-components-warehouse", "Machinery & equipment", "Machine components",
+    "Long machined components with edge protection and straps, loaded under cover so they stay clean and dry.",
+    "White machined industrial components strapped on a covered trailer inside a warehouse"),
+  work("steel-trusses", "Steel & fabrication", "Steel trusses",
+    "Fabricated steel trusses on a 53′ flatbed, every strap protected with corner guards.",
+    "Gray Atlas Express truck with steel trusses strapped on a flatbed outside an industrial building"),
+  work("steel-plates-crane", "Steel & fabrication", "Heavy steel plates",
+    "Heavy steel plates lifted by overhead crane onto dunnage, with protective covering to prevent damage.",
+    "Overhead crane lowering a tarped steel plate onto wooden dunnage on a trailer deck"),
+  work("steel-plates-shop", "Steel & fabrication", "Loaded in the fab shop",
+    "Tarped steel plates strapped and chained inside a fabrication shop before the Conestoga is closed.",
+    "Tarped steel plates strapped on a Conestoga trailer inside a fabrication shop"),
+  work("oversize-engineered-lumber", "Building materials", "Oversize engineered lumber",
+    "A wide load of engineered lumber, flagged with an “Oversize Load” banner and strapped down.",
+    "Flatbed loaded with engineered lumber bundles and an Oversize Load banner"),
+  work("engineered-joists-sunrise", "Building materials", "Engineered joists",
+    "Bundles of engineered wood joists stacked and strapped for a construction supply delivery.",
+    "Flatbed loaded with engineered wood joist bundles at sunrise"),
+  work("insulation-panels-day", "Building materials", "Insulation panels",
+    "Lightweight insulation panels stacked to full height, with edge protectors on every strap.",
+    "Flatbed loaded high with wrapped insulation panels secured with yellow straps"),
+  work("insulation-panels-night", "Building materials", "Night departure",
+    "Palletized building panels secured and ready to roll after dark.",
+    "Atlas Express truck 1062 with palletized panels on a flatbed at night"),
+  work("palletized-bags", "Building materials", "Palletized bagged material",
+    "A full flatbed of palletized bagged material, evenly spaced and strapped pallet by pallet.",
+    "Flatbed with rows of palletized bags secured with yellow straps"),
+  work("sheet-materials-covered", "Building materials", "Sheet materials",
+    "Palletized sheet materials loaded under a covered dock, with the Conestoga tarp ready to roll forward.",
+    "Palletized sheet materials strapped on a Conestoga trailer under a covered loading area"),
+  work("red-truck-conestoga", "Our fleet", "Truck 1060",
+    "Truck 1060 with a 53′ Conestoga trailer, closed up and ready for the next load.",
+    "Red Atlas Express Freightliner truck 1060 with a black Conestoga trailer"),
+  work("silver-truck-conestoga", "Our fleet", "Truck 1062",
+    "Truck 1062 with a Conestoga trailer: weather-protected flatbed capacity for sensitive freight.",
+    "Silver Atlas Express Freightliner truck 1062 with a Conestoga trailer"),
+];
+
+/* ------------------------------------------------------------------ */
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -390,6 +455,7 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/fleet", label: "Fleet" },
+  { href: "/work", label: "Our Work" },
   { href: "/industries", label: "Industries" },
   { href: "/contact", label: "Contact" },
 ] as const;

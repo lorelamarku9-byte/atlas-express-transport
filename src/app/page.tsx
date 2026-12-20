@@ -239,9 +239,14 @@ function FleetShowcase() {
       <div className="container-x relative">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading light eyebrow="Our equipment" title="The Fleet" intro={fleet.summary} />
-          <ArrowLink href="/fleet" light>
-            View the fleet
-          </ArrowLink>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <ArrowLink href="/fleet" light>
+              View the fleet
+            </ArrowLink>
+            <ArrowLink href="/work" light>
+              See loads we’ve hauled
+            </ArrowLink>
+          </div>
         </div>
         <div className="mt-14 grid gap-4 md:grid-cols-4 md:grid-rows-2">
           {fleet.gallery.slice(0, 4).map((ph, i) => (

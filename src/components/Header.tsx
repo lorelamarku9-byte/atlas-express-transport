@@ -37,14 +37,14 @@ export function Header() {
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={active(item.href) ? "page" : undefined}
-                  className={`relative block px-2.5 py-2 font-[family-name:var(--font-display)] text-[0.9rem] whitespace-nowrap xl:px-3 font-semibold uppercase tracking-[0.1em] transition-colors ${
+                  className={`relative block px-2.5 py-2 font-[family-name:var(--font-display)] text-[0.9rem] whitespace-nowrap font-semibold uppercase tracking-[0.1em] transition-colors ${
                     active(item.href) ? "text-white" : "text-mist hover:text-white"
                   }`}
                 >
@@ -56,8 +56,8 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
-          <span className="hidden xl:contents">
+        <div className="hidden items-center gap-5 xl:flex">
+          <span className="hidden 2xl:contents">
           {phoneHref ? (
             <a href={phoneHref} className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-white hover:text-accent">
               <Phone className="h-4 w-4 text-accent" aria-hidden /> {company.phone as string}
@@ -75,7 +75,7 @@ export function Header() {
 
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center text-white lg:hidden"
+          className="flex h-11 w-11 items-center justify-center text-white xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -87,7 +87,7 @@ export function Header() {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 top-20 h-[calc(100dvh-5rem)] overflow-y-auto bg-ink lg:hidden ${open ? "block" : "hidden"}`}
+        className={`fixed inset-x-0 top-20 h-[calc(100dvh-5rem)] overflow-y-auto bg-ink xl:hidden ${open ? "block" : "hidden"}`}
       >
         <nav aria-label="Mobile" className="container-x flex h-full flex-col py-8">
           <ul className="flex flex-col">

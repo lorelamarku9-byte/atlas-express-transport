@@ -60,7 +60,7 @@ function jsonLd() {
       ...(isTBD(company.streetAddress) ? {} : { streetAddress: text(company.streetAddress) }),
       ...(isTBD(company.postalCode) ? {} : { postalCode: text(company.postalCode) }),
     },
-    foundingDate: String(company.foundedYear),
+    foundingDate: company.foundedDate,
     sameAs: [company.instagram],
     makesOffer: services
       .filter((s) => s.confirmed)

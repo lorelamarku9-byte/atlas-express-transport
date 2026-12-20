@@ -35,7 +35,7 @@ export default function AboutPage() {
             <SectionHeading eyebrow="Our story" title="From one truck to a trusted fleet" />
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-steel">
               <p>
-                Atlas Express Transport was founded in {company.foundedYear} in {company.city}, Michigan by a family with a simple idea: freight customers deserve a
+                Atlas Express Transport was founded in February {company.foundedYear} in {company.city}, Michigan by a family with a simple idea: freight customers deserve a
                 carrier that picks up the phone, tells the truth and delivers on time.
               </p>
               <p>

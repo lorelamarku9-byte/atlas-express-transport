@@ -62,7 +62,7 @@ Unique titles and descriptions per page, canonical URLs, Open Graph tags, `sitem
 - [ ] Business hours
 - [ ] Service area (do not overstate coverage)
 - [x] USDOT and MC numbers
-- [x] Founding year (2020)
+- [x] Founding date (8 February 2021)
 - [x] Draft sections, owner placeholders, hours and service-area placeholders removed
 - [ ] Optional later: owner names/photos, business hours, service area, truck specs
 - [x] Flatbed confirmed
