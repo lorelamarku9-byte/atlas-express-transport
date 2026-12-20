@@ -19,7 +19,7 @@ npm run build && npm start   # production build
 | `/` | Homepage: hero, intro, services, why choose us, fleet, industries, projects, CTA |
 | `/about` | Company story, mission, values, experience, owners, fleet overview |
 | `/services` | Six services with cargo examples, industries and quote links (`/quote?service=<slug>` pre-selects cargo type) |
-| `/fleet` | Gallery with lightbox, truck cards, specification table |
+| `/work` | Work & Fleet: captioned photo gallery with filters and lightbox, trailer options, specification table (`/fleet` redirects here) |
 | `/industries` | Automotive, manufacturing, industrial machinery, construction, logistics |
 | `/quote` | Quote request form with file attachments |
 | `/contact` | Click-to-call / email, hours, service area, map, contact form |

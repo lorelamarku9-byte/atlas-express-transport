@@ -130,7 +130,7 @@ export default function AboutPage() {
             <h2 className="display text-4xl">A growing fleet. Zero shortcuts.</h2>
             <p className="mt-4 text-mist">{fleet.summary}</p>
           </div>
-          <Link href="/fleet" className="btn btn-primary shrink-0">
+          <Link href="/work#fleet" className="btn btn-primary shrink-0">
             See the fleet <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
         </div>

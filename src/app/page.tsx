@@ -240,7 +240,7 @@ function FleetShowcase() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading light eyebrow="Our equipment" title="The Fleet" intro={fleet.summary} />
           <div className="flex flex-wrap gap-x-8 gap-y-3">
-            <ArrowLink href="/fleet" light>
+            <ArrowLink href="/work#fleet" light>
               View the fleet
             </ArrowLink>
             <ArrowLink href="/work" light>
