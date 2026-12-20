@@ -82,9 +82,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd() }} />
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
         <Header />
         <main id="main" className="flex-1">
           {children}

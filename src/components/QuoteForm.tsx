@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { postForm } from "@/lib/post";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, FileUp, Loader2, Paperclip, X } from "lucide-react";
 import { cargoTypes, services } from "@/content/site";
@@ -55,14 +56,9 @@ export function QuoteForm() {
     setStatus({ kind: "idle" });
     try {
       // Prototype: only file names are sent. Phase 2 uploads files to storage / attaches to the email.
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, attachments: files.map((f) => f.name) }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "Something went wrong.");
-      setStatus({ kind: "success", reference: json.reference });
+      const json = await postForm("/api/quote", { ...data, attachments: files.map((f) => f.name) });
+      if (!json.ok) throw new Error(json.error ?? "Something went wrong.");
+      setStatus({ kind: "success", reference: json.reference ?? "" });
       reset({ startedAt: now(), website: "", cargoType: "" });
       setFiles([]);
       window.scrollTo({ top: 0, behavior: "smooth" });

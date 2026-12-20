@@ -2,7 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-/** Fades/slides children in when scrolled into view. Disabled under prefers-reduced-motion (CSS). */
+/**
+ * Fades/slides children in when scrolled into view.
+ * Content is visible by default (no-JS / static HTML safe); it is only hidden
+ * once JS runs and finds the element below the fold. Disabled under reduced motion.
+ */
 export function Reveal({
   children,
   className = "",
@@ -18,6 +22,9 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen
+    el.classList.add("reveal");
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -32,7 +39,7 @@ export function Reveal({
   }, []);
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Tag ref={ref as any} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <Tag ref={ref as any} className={className} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </Tag>
   );

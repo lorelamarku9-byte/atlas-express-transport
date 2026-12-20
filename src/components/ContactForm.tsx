@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { postForm } from "@/lib/post";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { contactSchema, type ContactInput, now } from "@/lib/schemas";
@@ -20,13 +21,8 @@ export function ContactForm() {
   const onSubmit = async (data: ContactInput) => {
     setError(null);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "Something went wrong.");
+      const json = await postForm("/api/contact", data);
+      if (!json.ok) throw new Error(json.error ?? "Something went wrong.");
       setDone(true);
       reset({ startedAt: now(), website: "" });
     } catch (e) {
