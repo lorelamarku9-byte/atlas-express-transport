@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { company, isTBD } from "@/content/site";
+import { ContactForm } from "@/components/ContactForm";
+import { PageHero, SectionHeading, Value } from "@/components/ui";
+
+export const metadata: Metadata = {
+  title: "Contact Us — Trucking Company in Macomb, Michigan",
+  description:
+    "Contact Atlas Express Transport, a family-owned specialized trucking company in Macomb, Michigan. Call, email or send us a message.",
+  alternates: { canonical: "/contact" },
+};
+
+export default function ContactPage() {
+  const cards = [
+    {
+      icon: Phone,
+      title: "Call us",
+      body: isTBD(company.phoneHref) ? <Value v={company.phone} /> : (
+        <a href={`tel:${company.phoneHref}`} className="text-lg font-semibold hover:text-accent">{company.phone as string}</a>
+      ),
+    },
+    {
+      icon: Mail,
+      title: "Email us",
+      body: isTBD(company.email) ? <Value v={company.email} /> : (
+        <a href={`mailto:${company.email}`} className="text-lg font-semibold break-all hover:text-accent">{company.email}</a>
+      ),
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      body: (
+        <address className="not-italic">
+          <Value v={company.streetAddress} /><br />
+          {company.city}, {company.stateCode} <Value v={company.postalCode} />
+        </address>
+      ),
+    },
+    { icon: Navigation, title: "Service area", body: <Value v={company.serviceArea} /> },
+  ];
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title={<>Let’s talk <span className="text-accent">freight</span></>}
+        intro="Questions about a shipment, our equipment or a regular transportation partnership? Reach out — you’ll hear back from the owners."
+      />
+
+      <section className="relative z-10 -mt-10">
+        <ul className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((c) => (
+            <li key={c.title} className="border-t-4 border-accent bg-white p-6 shadow-lg">
+              <c.icon className="h-7 w-7 text-accent" aria-hidden />
+              <h2 className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-steel">{c.title}</h2>
+              <div className="mt-2">{c.body}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="py-20 sm:py-24">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionHeading eyebrow="Send a message" title="Get in touch" />
+            <p className="mt-4 mb-8 text-steel">
+              Need pricing for a specific load?{" "}
+              <Link href="/quote" className="font-semibold text-accent underline">Use the quote request form</Link>{" "}
+              so we get all the shipment details.
+            </p>
+            <ContactForm />
+          </div>
+          <div className="space-y-8 lg:col-span-5">
+            <div className="bg-ink p-8 text-white">
+              <h2 className="display flex items-center gap-3 text-2xl"><Clock className="h-6 w-6 text-accent" aria-hidden /> Business hours</h2>
+              <dl className="mt-6 divide-y divide-white/10">
+                {company.hours.map((h) => (
+                  <div key={h.days} className="flex justify-between gap-4 py-3">
+                    <dt className="text-mist">{h.days}</dt>
+                    <dd><Value v={h.time} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="overflow-hidden bg-white shadow-sm">
+              <iframe
+                title="Map of Macomb, Michigan"
+                src="https://www.google.com/maps?q=Macomb,+Michigan&z=11&output=embed"
+                className="h-80 w-full border-0 grayscale-[30%]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div className="flex items-center justify-between p-5">
+                <p className="text-sm text-steel">Macomb, Michigan</p>
+                <Link href="/quote" className="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-accent">
+                  Request a quote <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

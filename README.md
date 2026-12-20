@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atlas Express Transport — Website (Prototype)
 
-## Getting Started
+Marketing and lead-generation website for **Atlas Express Transport LLC**, a family-owned specialized trucking company in Macomb, Michigan.
 
-First, run the development server:
+Built with **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4**. Deploys to **Vercel**.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | Purpose |
+|---|---|
+| `/` | Homepage: hero, intro, services, why choose us, fleet, industries, projects, CTA |
+| `/about` | Company story, mission, values, experience, owners, fleet overview |
+| `/services` | Six services with cargo examples, industries and quote links (`/quote?service=<slug>` pre-selects cargo type) |
+| `/fleet` | Gallery with lightbox, truck cards, specification table |
+| `/industries` | Automotive, manufacturing, industrial machinery, construction, logistics |
+| `/quote` | Quote request form with file attachments |
+| `/contact` | Click-to-call / email, hours, service area, map, contact form |
+| `/privacy` | Privacy policy template (needs review before launch) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content — one file
 
-## Learn More
+All business content lives in **`src/content/site.ts`**: phone, email, address, hours, service area, USDOT/MC, services, industries, fleet specs and projects.
 
-To learn more about Next.js, take a look at the following resources:
+- Unconfirmed values are written as `tbd("Phone number")`. On the site they show as an amber **"Confirm: …"** chip, so nothing made-up gets published.
+- To publish a real value, replace `tbd("...")` with a string, e.g. `phone: "(586) 555-0100"` and `phoneHref: "+15865550100"`. Click-to-call and click-to-email links, the footer and the structured data update automatically.
+- Services marked `confirmed: false` (Flatbed, Oversized) show a "Pending confirmation" badge. Set them to `true` once confirmed, or delete them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding photos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Put images in `public/images/` (for example `public/images/fleet/truck-1.jpg`). Landscape JPG/WebP, at least 1600px wide, is ideal.
+2. In `src/content/site.ts`, set that slot's `src`, e.g. `photo("Truck 1", "Atlas Express truck 1", "/images/fleet/truck-1.jpg")`.
+3. Slots without a `src` show a labelled "Photo needed" placeholder. Setting `images.hero.src` switches the homepage hero to a full-bleed photo.
 
-## Deploy on Vercel
+The logo files in `public/images/logo/` were extracted from the supplied logo PDF (transparent light and dark versions, full logo and truck mark).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Forms
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Validation: `react-hook-form` + `zod` (`src/lib/schemas.ts`), with the same schemas checked on the server.
+- Submission: `POST /api/quote` and `POST /api/contact` validate and return a reference number. **Prototype only: submissions are logged, not emailed.** Phase 2: add email delivery (e.g. Resend) in `src/lib/submit.ts`, plus file upload storage.
+- Spam protection: a hidden honeypot field and a minimum time-to-submit check. Consider adding Cloudflare Turnstile at launch.
+
+## SEO
+
+Unique titles and descriptions per page, canonical URLs, Open Graph tags, `sitemap.xml`, `robots.txt` and `LocalBusiness` JSON-LD (unconfirmed fields are left out automatically). Set the real domain in `company.siteUrl`.
+
+## Content to confirm with the company
+
+- [ ] Phone number, business email, street address, ZIP
+- [ ] Business hours
+- [ ] Service area (do not overstate coverage)
+- [ ] USDOT and MC numbers (if approved for publication)
+- [ ] Company story, founding year, years in business, owner names
+- [ ] Exact services offered (confirm Flatbed and Oversized)
+- [ ] Truck makes/models, trailer types, load capacity, deck dimensions, securement equipment
+- [ ] Insurance and safety information, certifications
+- [ ] Real project examples (the three on the homepage are examples)
+- [ ] Photos: hero, trucks, trailers, cargo, loading, team
+- [ ] Testimonials (optional)
+- [ ] Privacy policy review
+- [ ] Domain (check atlasexpresstransport.com / atlasexpresstransportllc.com)
+
+## Deploy (Vercel)
+
+1. Push this repository to GitHub.
+2. In Vercel: **Add New → Project →** import the repository (framework is detected automatically).
+3. Add the custom domain under **Settings → Domains**, then submit `https://<domain>/sitemap.xml` to Google Search Console.
