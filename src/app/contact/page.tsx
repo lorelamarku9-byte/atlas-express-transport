@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, AtSign, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { InstagramIcon } from "@/components/icons";
 import { company, fleet, isTBD, text } from "@/content/site";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero, SectionHeading, Value } from "@/components/ui";
@@ -39,7 +40,7 @@ export default function ContactPage() {
       ),
     },
     {
-      icon: AtSign,
+      icon: InstagramIcon,
       title: "Instagram",
       body: (
         <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-accent">

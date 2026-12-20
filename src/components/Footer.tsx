@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AtSign, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { InstagramIcon } from "./icons";
 import { company, isTBD, nav, services, text } from "@/content/site";
 import { FullLogo } from "./Logo";
 import { Value } from "./ui";
@@ -64,7 +65,7 @@ export function Footer() {
               <span>{text(company.streetAddress)}<br />{company.city}, {company.stateCode} {text(company.postalCode)}</span>
             </li>
             <li className="flex gap-3">
-              <AtSign className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+              <InstagramIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
               <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent">{company.instagramHandle}</a>
             </li>
           </ul>
@@ -75,7 +76,7 @@ export function Footer() {
           <p>© {company.copyrightYear} {company.name}. All rights reserved.</p>
           <div className="flex gap-5">
             <Link href="/privacy" className="hover:text-accent">Privacy Policy</Link>
-            <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent">Instagram</a>
+            <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent"><InstagramIcon className="h-3.5 w-3.5" aria-hidden /> Instagram</a>
           </div>
         </div>
       </div>

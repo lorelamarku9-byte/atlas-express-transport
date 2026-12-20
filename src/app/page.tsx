@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { company, fleet, images, industries, projects, reasons, services } from "@/content/site";
-import { Icon } from "@/components/icons";
+import { Icon, InstagramIcon } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
 import { ArrowLink, CTASection, PhotoBox, SectionHeading } from "@/components/ui";
 
@@ -318,7 +318,7 @@ function RecentProjects() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-[0.12em] hover:text-accent"
           >
-            More on Instagram <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            <InstagramIcon className="h-5 w-5 text-accent" aria-hidden /> More on Instagram <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </a>
         </div>
         <ul className="mt-14 grid gap-8 md:grid-cols-3">
