@@ -37,9 +37,13 @@ export function FleetGallery({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 [&>li:last-child:nth-child(odd)]:col-span-2 md:[&>li:last-child:nth-child(odd)]:col-span-1">
         {photos.map((p, i) => {
-          const tall = i === 0 ? "md:row-span-2" : "";
+          // First photo is tall (2 cells); stretch the last one so the 3-column grid has no gaps.
+          const rem = (photos.length + 1) % 3;
+          const last = i === photos.length - 1 && i > 0;
+          const tall = i === 0 ? "md:row-span-2" : last && rem === 1 ? "md:col-span-3" : last && rem === 2 ? "md:col-span-2" : "";
+          const wide = last && rem !== 0;
           const realIdx = real.indexOf(p);
           return (
             <li key={p.label} className={tall}>
@@ -50,11 +54,11 @@ export function FleetGallery({ photos }: { photos: Photo[] }) {
                   className="group relative block h-full w-full"
                   aria-label={`View larger: ${p.alt}`}
                 >
-                  <PhotoBox photo={p} className={`h-full w-full ${i === 0 ? "aspect-[4/5]" : "aspect-[4/3]"}`} sizes="(min-width: 768px) 33vw, 50vw" />
+                  <PhotoBox photo={p} className={`h-full w-full ${i === 0 ? "aspect-[4/5]" : wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"}`} sizes="(min-width: 768px) 33vw, 50vw" />
                   <span className="absolute inset-0 bg-ink/0 transition-colors group-hover:bg-ink/30" />
                 </button>
               ) : (
-                <PhotoBox photo={p} className={`h-full w-full ${i === 0 ? "aspect-[4/5]" : "aspect-[4/3]"}`} />
+                <PhotoBox photo={p} className={`h-full w-full ${i === 0 ? "aspect-[4/5]" : wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"}`} />
               )}
             </li>
           );

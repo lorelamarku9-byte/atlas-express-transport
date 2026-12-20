@@ -54,13 +54,15 @@ Unique titles and descriptions per page, canonical URLs, Open Graph tags, `sitem
 ## Content to confirm with the company
 
 - [x] Phone number and business email
-- [ ] Street address, ZIP
+- [x] Street address, ZIP
 - [ ] Business hours
 - [ ] Service area (do not overstate coverage)
-- [ ] USDOT and MC numbers (if approved for publication)
+- [x] USDOT, MC, KYU, CVED, CVOR numbers
 - [ ] Company story, founding year, years in business, owner names
-- [ ] Exact services offered (confirm Flatbed and Oversized)
-- [ ] Truck makes/models, trailer types, load capacity, deck dimensions, securement equipment
+- [x] Flatbed confirmed
+- [ ] Oversized / permitted loads: confirm before marking as offered
+- [x] Trailer types (53' open flatbed, flatbed Conestoga, step-deck Conestoga)
+- [ ] Truck makes/models, load capacity, deck width, max load height, securement equipment
 - [ ] Insurance and safety information, certifications
 - [ ] Real project examples (the three on the homepage are examples)
 - [x] First set of cargo and truck photos

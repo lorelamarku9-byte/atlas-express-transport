@@ -26,7 +26,7 @@ export default function AboutPage() {
       <PageHero photo={images.hero}
         eyebrow="About Atlas Express"
         title={<>Family-Owned.<br /><span className="text-accent">Built on Reliability.</span></>}
-        intro={`A Michigan trucking company where the owners know every truck, every driver and every customer by name.`}
+        intro="A Michigan trucking company where the owners stay close to every load, every driver and every customer."
       />
 
       <section className="py-24 sm:py-32">
@@ -40,7 +40,7 @@ export default function AboutPage() {
                 carrier that picks up the phone, tells the truth and delivers on time.
               </p>
               <p>
-                Today we operate a fleet of {company.fleetSize} trucks serving manufacturers, automotive suppliers,
+                Today we run a growing fleet serving manufacturers, automotive suppliers,
                 industrial businesses and logistics partners. We’ve grown by doing specialized work well — and we’ve
                 stayed family-run so every customer still gets the same personal attention.
               </p>
@@ -100,12 +100,12 @@ export default function AboutPage() {
                 <dd className="display mt-1 text-3xl"><Value v={{ tbd: true, label: "Years" }} /></dd>
               </div>
               <div className="border-l-4 border-accent pl-4">
-                <dt className="text-sm text-steel">Trucks</dt>
-                <dd className="display mt-1 text-3xl">{company.fleetSize}</dd>
+                <dt className="text-sm text-steel">Based in</dt>
+                <dd className="display mt-1 text-3xl">{company.city}, {company.stateCode}</dd>
               </div>
               <div className="border-l-4 border-accent pl-4">
-                <dt className="text-sm text-steel">USDOT</dt>
-                <dd className="mt-1"><Value v={company.usdot} /></dd>
+                <dt className="text-sm text-steel">USDOT / MC</dt>
+                <dd className="mt-1 font-semibold">{company.usdot as string} / {company.mc as string}</dd>
               </div>
               <div className="border-l-4 border-accent pl-4">
                 <dt className="text-sm text-steel">Insurance</dt>
@@ -136,7 +136,7 @@ export default function AboutPage() {
         <div className="container-x flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <p className="eyebrow mb-4">Fleet overview</p>
-            <h2 className="display text-4xl">{company.fleetSize} trucks. Zero shortcuts.</h2>
+            <h2 className="display text-4xl">A growing fleet. Zero shortcuts.</h2>
             <p className="mt-4 text-mist">{fleet.summary}</p>
           </div>
           <Link href="/fleet" className="btn btn-primary shrink-0">

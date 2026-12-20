@@ -15,9 +15,13 @@ export function Footer() {
             Family-owned specialized trucking from {company.city}, {company.state}. Dependable freight
             transportation for manufacturers, automotive suppliers and industrial businesses.
           </p>
-          <dl className="mt-6 space-y-1 text-xs text-slate">
-            <div className="flex gap-2"><dt className="font-semibold text-mist">USDOT</dt><dd><Value v={company.usdot} /></dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-mist">MC</dt><dd><Value v={company.mc} /></dd></div>
+          <dl className="mt-6 grid max-w-xs grid-cols-2 gap-x-6 gap-y-1 text-xs text-slate">
+            {company.credentials.map((c) => (
+              <div key={c.label} className="flex gap-2" title={c.note}>
+                <dt className="font-semibold text-mist">{c.label}</dt>
+                <dd>{c.value}</dd>
+              </div>
+            ))}
           </dl>
         </div>
 
@@ -57,7 +61,7 @@ export function Footer() {
             </li>
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-              <span>{company.city}, {company.state}</span>
+              <span>{text(company.streetAddress)}<br />{company.city}, {company.stateCode} {text(company.postalCode)}</span>
             </li>
             <li className="flex gap-3">
               <AtSign className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
-import { company, fleet, images } from "@/content/site";
+import { Check, Layers } from "lucide-react";
+import { fleet, images } from "@/content/site";
 import { FleetGallery } from "@/components/FleetGallery";
-import { Reveal } from "@/components/Reveal";
-import { CTASection, PageHero, PhotoBox, SectionHeading, Value } from "@/components/ui";
+import { CTASection, PageHero, SectionHeading, Value } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Our Fleet — Trucks & Trailers",
@@ -17,7 +16,7 @@ export default function FleetPage() {
     <>
       <PageHero photo={images.fleet}
         eyebrow="Our fleet"
-        title={<>{company.fleetSize} trucks. <span className="text-accent">One standard.</span></>}
+        title={<>A growing fleet. <span className="text-accent">One standard.</span></>}
         intro={fleet.summary}
       />
 
@@ -32,17 +31,19 @@ export default function FleetPage() {
 
       <section className="bg-white py-20 sm:py-28">
         <div className="container-x">
-          <SectionHeading eyebrow="Trucks" title="Meet the trucks" />
-          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {fleet.trucks.map((t, i) => (
-              <Reveal as="li" key={t.name} delay={i * 80}>
-                <PhotoBox photo={t.photo} className="aspect-[4/3] w-full" sizes="(min-width: 1024px) 25vw, 50vw" />
+          <SectionHeading
+            eyebrow="Trailers"
+            title="Trailer options"
+            intro="All 53-foot equipment, open or covered, so we can match the trailer to your cargo."
+          />
+          <ul className="mt-12 grid gap-6 md:grid-cols-3">
+            {fleet.trailers.map((t, i) => (
+              <li key={t.name} className="relative border-t-4 border-accent bg-paper p-8">
+                <span className="display absolute top-6 right-6 text-4xl text-mist">0{i + 1}</span>
+                <Layers className="h-9 w-9 text-accent" aria-hidden />
                 <h3 className="display mt-5 text-2xl">{t.name}</h3>
-                <dl className="mt-2 space-y-1 text-sm">
-                  <div className="flex gap-2"><dt className="text-steel">Truck:</dt><dd><Value v={t.type} /></dd></div>
-                  <div className="flex gap-2"><dt className="text-steel">Trailer:</dt><dd><Value v={t.trailer} /></dd></div>
-                </dl>
-              </Reveal>
+                <p className="mt-3 text-steel">{t.text}</p>
+              </li>
             ))}
           </ul>
         </div>

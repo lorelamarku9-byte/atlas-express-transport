@@ -89,7 +89,7 @@ function Hero() {
 
 function StatsBar() {
   const stats = [
-    { k: company.fleetSize, label: "Trucks in our fleet" },
+    { k: "B2B", label: "Built for manufacturers & industry" },
     { k: "100%", label: "Family-owned & operated" },
     { k: "MI", label: `Based in ${company.city}, Michigan` },
     { k: "1:1", label: "Direct line to the owners" },
@@ -124,7 +124,7 @@ function Intro() {
               manufacturing equipment, and loads that don’t fit a standard process.
             </p>
             <p>
-              With a focused fleet and owners who are involved in every shipment, we offer what larger carriers
+              With owners who are involved in every shipment, we offer what larger carriers
               often can’t — personal attention, honest communication and deliveries you can plan around.
             </p>
           </div>

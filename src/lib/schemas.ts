@@ -21,6 +21,7 @@ export const quoteSchema = z.object({
   pickup: z.string().trim().min(3, "Pickup location is required").max(200),
   delivery: z.string().trim().min(3, "Delivery location is required").max(200),
   cargoType: z.string().trim().min(1, "Select a cargo type"),
+  trailerType: z.string().trim().max(60).optional().or(z.literal("")),
   dimensions: z.string().trim().max(200).optional().or(z.literal("")),
   weight: z.string().trim().max(100).optional().or(z.literal("")),
   items: z.string().trim().max(20).optional().or(z.literal("")),

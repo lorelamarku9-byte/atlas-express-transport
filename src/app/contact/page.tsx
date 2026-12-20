@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, AtSign, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
-import { company, fleet, isTBD } from "@/content/site";
+import { company, fleet, isTBD, text } from "@/content/site";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero, SectionHeading, Value } from "@/components/ui";
 
@@ -18,14 +18,14 @@ export default function ContactPage() {
       icon: Phone,
       title: "Call us",
       body: isTBD(company.phoneHref) ? <Value v={company.phone} /> : (
-        <a href={`tel:${company.phoneHref}`} className="text-lg font-semibold hover:text-accent">{company.phone as string}</a>
+        <a href={`tel:${company.phoneHref}`} className="font-semibold whitespace-nowrap hover:text-accent">{company.phone as string}</a>
       ),
     },
     {
       icon: Mail,
       title: "Email us",
       body: isTBD(company.email) ? <Value v={company.email} /> : (
-        <a href={`mailto:${company.email}`} className="text-lg font-semibold break-all hover:text-accent">{company.email}</a>
+        <a href={`mailto:${company.email}`} className="font-semibold hover:text-accent">{text(company.email).replace("@", "@\u200b")}</a>
       ),
     },
     {
@@ -43,7 +43,7 @@ export default function ContactPage() {
       icon: AtSign,
       title: "Instagram",
       body: (
-        <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold break-all hover:text-accent">
+        <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-accent">
           {company.instagramHandle}
         </a>
       ),
@@ -59,7 +59,7 @@ export default function ContactPage() {
       />
 
       <section className="relative z-10 -mt-10">
-        <ul className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {cards.map((c) => (
             <li key={c.title} className="border-t-4 border-accent bg-white p-6 shadow-lg">
               <c.icon className="h-7 w-7 text-accent" aria-hidden />
@@ -93,16 +93,30 @@ export default function ContactPage() {
                 ))}
               </dl>
             </div>
+            <div className="border-t-4 border-accent bg-white p-8 shadow-sm">
+              <h2 className="display text-2xl">Authority &amp; registration</h2>
+              <dl className="mt-5 divide-y divide-mist">
+                {company.credentials.map((c) => (
+                  <div key={c.label} className="flex items-baseline justify-between gap-4 py-2.5">
+                    <dt>
+                      <span className="font-semibold">{c.label}</span>
+                      <span className="block text-xs text-slate">{c.note}</span>
+                    </dt>
+                    <dd className="font-mono text-ink">{c.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
             <div className="overflow-hidden bg-white shadow-sm">
               <iframe
-                title="Map of Macomb, Michigan"
-                src="https://www.google.com/maps?q=Macomb,+Michigan&z=11&output=embed"
+                title="Map: 52717 Paint Creek Dr, Macomb, MI 48042"
+                src="https://www.google.com/maps?q=52717+Paint+Creek+Dr,+Macomb,+MI+48042&z=13&output=embed"
                 className="h-80 w-full border-0 grayscale-[30%]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="flex items-center justify-between p-5">
-                <p className="text-sm text-steel">Macomb, Michigan</p>
+              <div className="flex flex-wrap items-center justify-between gap-3 p-5">
+                <p className="text-sm text-steel">52717 Paint Creek Dr, Macomb, MI 48042</p>
                 <Link href="/quote" className="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-accent">
                   Request a quote <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>

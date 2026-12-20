@@ -106,7 +106,7 @@ export function QuoteForm() {
         <TextField id="dimensions" label="Cargo dimensions (L × W × H)" placeholder="e.g. 12 ft × 8 ft × 9 ft" reg={register("dimensions")} error={errors.dimensions} />
         <TextField id="weight" label="Cargo weight" placeholder="e.g. 18,000 lbs" reg={register("weight")} error={errors.weight} />
         <TextField id="items" label="Number of items / pieces" type="number" placeholder="e.g. 2" reg={register("items")} error={errors.items} />
-        <div className="hidden sm:block" />
+        <SelectField id="trailerType" label="Preferred trailer" options={["53' Open Flatbed", "53' Flatbed Conestoga", "53' Step-Deck Conestoga", "Not sure — recommend one"]} reg={register("trailerType")} error={errors.trailerType} />
         <TextArea id="requirements" label="Additional requirements" className="sm:col-span-2" placeholder="Tarping, loading equipment on site, delivery appointment, permits…" reg={register("requirements")} error={errors.requirements} />
       </FormSection>
 

@@ -31,19 +31,28 @@ export const company = {
   /** E.164 for tel: links, e.g. "+15865550100" */
   phoneHref: "+15862465821" as Field,
   email: "operations@atlasexpresstransport.com" as Field,
-  streetAddress: tbd("Street address") as Field,
-  postalCode: tbd("ZIP code") as Field,
+  streetAddress: "52717 Paint Creek Dr" as Field,
+  postalCode: "48042" as Field,
   hours: [
     { days: "Monday – Friday", time: tbd("Weekday hours") as Field },
     { days: "Saturday", time: tbd("Saturday hours") as Field },
     { days: "Sunday", time: tbd("Sunday hours") as Field },
   ],
   serviceArea: tbd("Service area (e.g. Michigan & Midwest)") as Field,
-  usdot: tbd("USDOT number") as Field,
-  mc: tbd("MC number") as Field,
+  usdot: "3851956" as Field,
+  mc: "1404318" as Field,
+  /** Operating authority / registration numbers (as shown on the trucks). */
+  credentials: [
+    { label: "USDOT", value: "3851956", note: "U.S. DOT number" },
+    { label: "MC", value: "1404318", note: "FMCSA motor carrier authority" },
+    { label: "KYU", value: "694077", note: "Kentucky weight-distance tax" },
+    { label: "CVED", value: "50267", note: "Commercial vehicle registration" },
+    { label: "CVOR", value: "213773458", note: "Ontario commercial vehicle operator registration" },
+  ],
   instagram: "https://www.instagram.com/atlasexpresstransport/",
   instagramHandle: "@atlasexpresstransport",
-  fleetSize: "4",
+  /** Shown only once, quietly, on the Fleet spec table. Update as the fleet grows. */
+  fleetSize: "4+ trucks and growing",
   copyrightYear: 2026,
   siteUrl: "https://www.atlasexpresstransport.com", // domain to be confirmed
 };
@@ -73,12 +82,12 @@ export const images = {
   ),
   about: photo(
     "The Atlas Express fleet",
-    "Four black Atlas Express Transport trucks lined up at sunset",
+    "Black Atlas Express Transport trucks lined up at sunset",
     "/images/fleet/atlas-fleet-lineup.webp",
   ),
   fleet: photo(
     "The Atlas Express fleet",
-    "Four black Atlas Express Transport trucks lined up at sunset",
+    "Black Atlas Express Transport trucks lined up at sunset",
     "/images/fleet/atlas-fleet-lineup.webp",
   ),
   intro: photo(
@@ -176,14 +185,14 @@ export const services: Service[] = [
     industries: ["Manufacturing", "Industrial equipment", "Automotive"],
     icon: "factory",
     confirmed: true,
-    photo: photo("Manufacturing equipment delivery", "Automation equipment on a flatbed inside a manufacturing facility", "/images/cargo/automation-equipment-load.webp"),
+    photo: photo("Manufacturing equipment delivery", "Atlas Express flatbed loaded with industrial electrical cabinets and crated equipment inside a plant", "/images/cargo/atlas-flatbed-electrical-cabinets.webp"),
   },
   {
     slug: "flatbed",
     title: "Flatbed Transportation",
-    short: "Open-deck hauling for loads that need side or overhead loading.",
+    short: "53' open flatbeds, flatbed Conestogas and step-deck Conestogas.",
     description:
-      "Flatbed and open-deck trailers for freight that is loaded by crane or forklift from the side or top — steel, structural materials, machinery and other loads that don’t fit inside an enclosed trailer.",
+      "53' open flatbeds for freight loaded by crane or forklift from the side or top, plus flatbed and step-deck Conestogas with a rolling tarp system that keeps machinery and finished equipment covered and dry without manual tarping. Step-decks add extra height for taller loads.",
     cargoExamples: [
       "Steel and structural materials",
       "Building and construction materials",
@@ -192,7 +201,7 @@ export const services: Service[] = [
     ],
     industries: ["Construction", "Manufacturing", "Industrial equipment"],
     icon: "layers",
-    confirmed: false,
+    confirmed: true,
     photo: photo("Flatbed trailer with load", "Tarped flatbed trailer on the road", "/images/hero/atlas-trailer-on-the-road.webp"),
   },
   {
@@ -269,7 +278,7 @@ export const industries = [
       "From raw materials inbound to finished machinery outbound, we support manufacturers with dependable transportation that keeps lines running and customers supplied.",
     needs: ["New equipment deliveries", "Plant relocations", "Finished product shipments", "Molds and dies"],
     icon: "factory",
-    photo: photo("Manufacturing industry load", "Automation equipment loaded at a manufacturing facility", "/images/cargo/automation-equipment-load.webp"),
+    photo: photo("Manufacturing industry load", "Industrial cabinets and crated parts strapped on an Atlas Express flatbed", "/images/cargo/atlas-flatbed-electrical-cabinets.webp"),
   },
   {
     slug: "industrial-machinery",
@@ -309,33 +318,43 @@ export const industries = [
 
 export const fleet = {
   summary:
-    "A compact, well-maintained fleet operated by people who know every truck by name. Our size means direct communication and real accountability on every load.",
-  trucks: [
-    { name: "Truck 1", type: tbd("Truck make / model") as Field, trailer: tbd("Trailer type") as Field, photo: photo("Truck 1", "Atlas Express truck 1") },
-    { name: "Truck 2", type: tbd("Truck make / model") as Field, trailer: tbd("Trailer type") as Field, photo: photo("Truck 2", "Atlas Express truck 2") },
-    { name: "Truck 3", type: tbd("Truck make / model") as Field, trailer: tbd("Trailer type") as Field, photo: photo("Truck 3", "Atlas Express truck 3") },
-    { name: "Truck 4", type: tbd("Truck make / model") as Field, trailer: tbd("Trailer type") as Field, photo: photo("Truck 4", "Atlas Express truck 4") },
-  ],
+    "A modern, well-maintained and growing fleet, run by owners who stay involved in every load. As we expand, you keep the same direct communication and real accountability.",
   specs: [
-    { label: "Power units", value: "4" as Field },
-    { label: "Truck types", value: tbd("Truck types") as Field },
-    { label: "Trailer types", value: tbd("Trailer types") as Field },
+    { label: "Fleet", value: company.fleetSize as Field },
+    { label: "Trailer length", value: "53 ft" as Field },
+    { label: "Trailer types", value: "Open flatbed · Flatbed Conestoga · Step-deck Conestoga" as Field },
     { label: "Max legal load", value: tbd("Load capacity (lbs)") as Field },
-    { label: "Deck length", value: tbd("Deck length (ft)") as Field },
     { label: "Deck width", value: tbd("Deck width") as Field },
     { label: "Max load height", value: tbd("Max cargo height") as Field },
+    { label: "Truck types", value: tbd("Truck make / model") as Field },
     { label: "Securement equipment", value: tbd("Straps / chains / tarps etc.") as Field },
   ],
+  trailers: [
+    {
+      name: "53' Open Flatbed",
+      text: "Fully open deck for side, top or crane loading. Ideal for steel, structural materials, machinery and oversized-width freight.",
+    },
+    {
+      name: "53' Flatbed Conestoga",
+      text: "Flatbed with a rolling tarp system. Side-loadable like a flatbed, but your cargo travels fully covered and protected from weather.",
+    },
+    {
+      name: "53' Step-Deck Conestoga",
+      text: "Lower rear deck for taller loads, with the same rolling tarp protection. Great for tall machinery and equipment that needs to stay dry.",
+    },
+  ],
   capabilities: [
+    "Covered (Conestoga) and open-deck trailer options",
     "Load securement for machinery and irregular freight",
     "Coordination with shipper and receiver rigging teams",
     "Scheduled pickup and delivery windows",
     "Direct driver / dispatcher communication",
   ],
   gallery: [
-    photo("The fleet", "Four Atlas Express trucks lined up at sunset", "/images/fleet/atlas-fleet-lineup.webp"),
+    photo("The fleet", "Atlas Express trucks lined up at sunset", "/images/fleet/atlas-fleet-lineup.webp"),
     photo("On the road", "Atlas Express trailer with branded tarp on a tree-lined highway", "/images/hero/atlas-trailer-on-the-road.webp"),
     photo("Tarped load", "Atlas Express truck with tarped load", "/images/fleet/atlas-tarped-trailer-city.webp"),
+    photo("Plant equipment load", "Atlas Express flatbed with strapped industrial cabinets inside a plant", "/images/cargo/atlas-flatbed-electrical-cabinets.webp"),
     photo("Machinery securement", "Rotor shaft secured with straps and chains", "/images/cargo/rotor-shaft-flatbed.webp"),
     photo("Industrial robots", "Industrial robots secured on a flatbed", "/images/cargo/industrial-robots-flatbed.webp"),
     photo("Steel structure", "Curved steel structure on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
