@@ -59,7 +59,7 @@ export function Header() {
         <div className="hidden items-center gap-5 lg:flex">
           <span className="hidden xl:contents">
           {phoneHref ? (
-            <a href={phoneHref} className="flex items-center gap-2 text-sm font-semibold text-white hover:text-accent">
+            <a href={phoneHref} className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-white hover:text-accent">
               <Phone className="h-4 w-4 text-accent" aria-hidden /> {company.phone as string}
             </a>
           ) : (

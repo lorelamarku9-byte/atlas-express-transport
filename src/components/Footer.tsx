@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { company, isTBD, nav, services } from "@/content/site";
+import { AtSign, Mail, MapPin, Phone } from "lucide-react";
+import { company, isTBD, nav, services, text } from "@/content/site";
 import { FullLogo } from "./Logo";
 import { Value } from "./ui";
 
@@ -52,12 +52,16 @@ export function Footer() {
             <li className="flex gap-3">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
               {isTBD(company.email) ? <Value v={company.email} /> : (
-                <a href={`mailto:${company.email}`} className="break-all hover:text-accent">{company.email}</a>
+                <a href={`mailto:${company.email}`} className="hover:text-accent">{text(company.email).replace("@", "@\u200b")}</a>
               )}
             </li>
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
               <span>{company.city}, {company.state}</span>
+            </li>
+            <li className="flex gap-3">
+              <AtSign className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+              <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent">{company.instagramHandle}</a>
             </li>
           </ul>
         </div>

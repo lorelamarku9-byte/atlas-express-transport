@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
-import { company, isTBD } from "@/content/site";
+import { ArrowRight, AtSign, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { company, images, isTBD } from "@/content/site";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero, SectionHeading, Value } from "@/components/ui";
 
@@ -39,18 +39,27 @@ export default function ContactPage() {
       ),
     },
     { icon: Navigation, title: "Service area", body: <Value v={company.serviceArea} /> },
+    {
+      icon: AtSign,
+      title: "Instagram",
+      body: (
+        <a href={company.instagram} target="_blank" rel="noopener noreferrer" className="text-lg font-semibold break-all hover:text-accent">
+          {company.instagramHandle}
+        </a>
+      ),
+    },
   ];
 
   return (
     <>
-      <PageHero
+      <PageHero photo={images.hero}
         eyebrow="Contact"
         title={<>Let’s talk <span className="text-accent">freight</span></>}
         intro="Questions about a shipment, our equipment or a regular transportation partnership? Reach out — you’ll hear back from the owners."
       />
 
       <section className="relative z-10 -mt-10">
-        <ul className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {cards.map((c) => (
             <li key={c.title} className="border-t-4 border-accent bg-white p-6 shadow-lg">
               <c.icon className="h-7 w-7 text-accent" aria-hidden />

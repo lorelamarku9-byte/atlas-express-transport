@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <>
-      <PageHero
+      <PageHero photo={industries[0].photo}
         eyebrow="Industries"
         title={<>We know <span className="text-accent">your industry</span></>}
         intro="Every industry moves differently. Here’s how we support the businesses we work with most."

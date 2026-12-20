@@ -27,10 +27,10 @@ export const company = {
   state: "Michigan",
   stateCode: "MI",
   /** Display phone, e.g. "(586) 555-0100" */
-  phone: tbd("Phone number") as Field,
+  phone: "(586) 246-5821" as Field,
   /** E.164 for tel: links, e.g. "+15865550100" */
-  phoneHref: tbd("Phone number (tel link)") as Field,
-  email: tbd("Business email") as Field,
+  phoneHref: "+15862465821" as Field,
+  email: "operations@atlasexpresstransport.com" as Field,
   streetAddress: tbd("Street address") as Field,
   postalCode: tbd("ZIP code") as Field,
   hours: [
@@ -42,6 +42,7 @@ export const company = {
   usdot: tbd("USDOT number") as Field,
   mc: tbd("MC number") as Field,
   instagram: "https://www.instagram.com/atlasexpresstransport/",
+  instagramHandle: "@atlasexpresstransport",
   fleetSize: "4",
   copyrightYear: 2026,
   siteUrl: "https://www.atlasexpresstransport.com", // domain to be confirmed
@@ -66,16 +67,19 @@ const photo = (label: string, alt: string, src: string | null = null): Photo => 
 export const images = {
   logo: null as string | null, // e.g. "/images/logo/atlas-express-logo.png"
   hero: photo(
-    "Hero: Atlas Express truck hauling cargo on the highway",
-    "Atlas Express Transport truck hauling specialized cargo",
+    "Hero: Atlas Express truck on the road",
+    "Atlas Express Transport trailer with branded tarp on a Michigan highway",
+    "/images/hero/atlas-trailer-on-the-road.webp",
   ),
   about: photo(
-    "Owner / family with truck",
-    "The family behind Atlas Express Transport with one of their trucks",
+    "Atlas Express truck",
+    "Atlas Express Transport truck with branded tarp",
+    "/images/fleet/atlas-tarped-trailer-city.webp",
   ),
   intro: photo(
-    "Truck being loaded at a customer facility",
-    "Cargo being loaded onto an Atlas Express trailer",
+    "Machinery secured on a flatbed",
+    "Large machined rotor shaft strapped down on a flatbed trailer inside a plant",
+    "/images/cargo/rotor-shaft-flatbed.webp",
   ),
 };
 
@@ -113,7 +117,7 @@ export const services: Service[] = [
     industries: ["Automotive", "Manufacturing", "Logistics & freight"],
     icon: "package",
     confirmed: true,
-    photo: photo("Specialized freight load", "Specialized freight secured on a trailer"),
+    photo: photo("Specialized freight load", "Tarped Atlas Express trailer protecting a specialized load", "/images/fleet/atlas-tarped-trailer-city.webp"),
   },
   {
     slug: "industrial-machinery",
@@ -131,7 +135,7 @@ export const services: Service[] = [
     industries: ["Manufacturing", "Industrial equipment", "Construction"],
     icon: "cog",
     confirmed: true,
-    photo: photo("Industrial machine on trailer", "Industrial machinery strapped down on a trailer"),
+    photo: photo("Industrial machine on trailer", "Machined rotor shaft secured with straps and chains on a flatbed", "/images/cargo/rotor-shaft-flatbed.webp"),
   },
   {
     slug: "automotive-equipment",
@@ -149,7 +153,7 @@ export const services: Service[] = [
     industries: ["Automotive", "Manufacturing"],
     icon: "car",
     confirmed: true,
-    photo: photo("Automotive tooling load", "Automotive tooling loaded for transport"),
+    photo: photo("Automotive robots load", "Row of industrial welding robots secured on a flatbed", "/images/cargo/industrial-robots-flatbed.webp"),
   },
   {
     slug: "manufacturing-equipment",
@@ -167,7 +171,7 @@ export const services: Service[] = [
     industries: ["Manufacturing", "Industrial equipment", "Automotive"],
     icon: "factory",
     confirmed: true,
-    photo: photo("Manufacturing equipment delivery", "Manufacturing equipment being delivered"),
+    photo: photo("Manufacturing equipment delivery", "Automation equipment on a flatbed inside a manufacturing facility", "/images/cargo/automation-equipment-load.webp"),
   },
   {
     slug: "flatbed",
@@ -184,7 +188,7 @@ export const services: Service[] = [
     industries: ["Construction", "Manufacturing", "Industrial equipment"],
     icon: "layers",
     confirmed: false,
-    photo: photo("Flatbed trailer with load", "Loaded flatbed trailer"),
+    photo: photo("Flatbed trailer with load", "Tarped flatbed trailer on the road", "/images/hero/atlas-trailer-on-the-road.webp"),
   },
   {
     slug: "oversized-cargo",
@@ -201,7 +205,7 @@ export const services: Service[] = [
     industries: ["Construction", "Industrial equipment", "Manufacturing"],
     icon: "maximize",
     confirmed: false,
-    photo: photo("Oversized load", "Oversized cargo on a trailer"),
+    photo: photo("Oversized load", "Long curved steel structure secured on a flatbed trailer", "/images/cargo/steel-arch-flatbed.webp"),
   },
 ];
 
@@ -250,7 +254,7 @@ export const industries = [
       "Automotive production runs on tight schedules. We move tooling, fixtures, racks and plant equipment for manufacturers and suppliers, with the timing and communication production teams depend on.",
     needs: ["Just-in-time delivery windows", "Tooling and fixture moves", "Rack and dunnage returns", "Plant equipment transfers"],
     icon: "car",
-    photo: photo("Automotive industry load", "Automotive equipment ready for transport"),
+    photo: photo("Automotive industry load", "Industrial robots for an automotive plant secured on a flatbed", "/images/cargo/industrial-robots-flatbed.webp"),
   },
   {
     slug: "manufacturing",
@@ -260,7 +264,7 @@ export const industries = [
       "From raw materials inbound to finished machinery outbound, we support manufacturers with dependable transportation that keeps lines running and customers supplied.",
     needs: ["New equipment deliveries", "Plant relocations", "Finished product shipments", "Molds and dies"],
     icon: "factory",
-    photo: photo("Manufacturing industry load", "Manufacturing equipment on a trailer"),
+    photo: photo("Manufacturing industry load", "Automation equipment loaded at a manufacturing facility", "/images/cargo/automation-equipment-load.webp"),
   },
   {
     slug: "industrial-machinery",
@@ -270,7 +274,7 @@ export const industries = [
       "Machinery dealers, rebuilders and end users trust us to move equipment that is heavy, expensive and often irreplaceable — loaded carefully and secured properly.",
     needs: ["Proper securement and protection", "Coordination with riggers", "Dealer-to-customer deliveries", "Auction and used-equipment pickups"],
     icon: "cog",
-    photo: photo("Industrial machinery load", "Heavy industrial machine secured for transport"),
+    photo: photo("Industrial machinery load", "Heavy rotor shaft secured for transport", "/images/cargo/rotor-shaft-flatbed.webp"),
   },
   {
     slug: "construction",
@@ -280,7 +284,7 @@ export const industries = [
       "Job sites need materials and equipment delivered when the crew is ready for them. We haul construction materials, components and equipment to sites across the region.",
     needs: ["Job-site deliveries", "Structural materials", "Equipment moves", "Scheduled drop windows"],
     icon: "hardhat",
-    photo: photo("Construction materials load", "Construction materials loaded on a truck"),
+    photo: photo("Construction materials load", "Structural steel arch secured on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
   },
   {
     slug: "logistics",
@@ -290,7 +294,7 @@ export const industries = [
       "Freight brokers and logistics providers need carriers who answer the phone and do what they say. We are a responsive, communicative partner for specialized loads.",
     needs: ["Reliable specialized capacity", "Proactive status updates", "Clean paperwork", "Direct dispatcher contact"],
     icon: "truck",
-    photo: photo("Logistics / freight load", "Freight loaded and ready for delivery"),
+    photo: photo("Logistics / freight load", "Atlas Express trailer delivering freight", "/images/hero/atlas-trailer-on-the-road.webp"),
   },
 ] as const;
 
@@ -324,12 +328,12 @@ export const fleet = {
     "Direct driver / dispatcher communication",
   ],
   gallery: [
-    photo("Fleet line-up", "Atlas Express fleet lined up"),
-    photo("Truck – side profile", "Side profile of an Atlas Express truck"),
-    photo("Trailer detail", "Atlas Express trailer detail"),
-    photo("Securement detail", "Close-up of cargo securement"),
-    photo("On the road", "Atlas Express truck on the highway"),
-    photo("Night / dawn shot", "Atlas Express truck at dawn"),
+    photo("On the road", "Atlas Express trailer with branded tarp on a tree-lined highway", "/images/hero/atlas-trailer-on-the-road.webp"),
+    photo("Tarped load", "Atlas Express truck with tarped load", "/images/fleet/atlas-tarped-trailer-city.webp"),
+    photo("Machinery securement", "Rotor shaft secured with straps and chains", "/images/cargo/rotor-shaft-flatbed.webp"),
+    photo("Industrial robots", "Industrial robots secured on a flatbed", "/images/cargo/industrial-robots-flatbed.webp"),
+    photo("Steel structure", "Curved steel structure on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
+    photo("Automation equipment", "Automation equipment loaded inside a plant", "/images/cargo/automation-equipment-load.webp"),
   ],
 };
 
@@ -339,22 +343,22 @@ export const fleet = {
 
 export const projects = [
   {
-    title: "CNC Machining Center",
+    title: "Precision Rotor Shaft",
     category: "Industrial Machinery",
-    text: "Machining center moved between two Southeast Michigan facilities. Example entry — replace with a real project.",
-    photo: photo("Project photo: CNC machine", "CNC machining center secured on a trailer"),
+    text: "A large machined rotor shaft cribbed, chained and strapped for a plant-to-plant move. Details to be confirmed.",
+    photo: photo("Project photo: rotor shaft", "Machined rotor shaft secured on a flatbed", "/images/cargo/rotor-shaft-flatbed.webp"),
   },
   {
-    title: "Automotive Tooling",
+    title: "Industrial Robots",
     category: "Automotive",
-    text: "Tooling and fixtures delivered to a Tier 1 supplier on a production deadline. Example entry — replace with a real project.",
-    photo: photo("Project photo: tooling", "Automotive tooling loaded on a trailer"),
+    text: "A full row of industrial robots secured on a flatbed for delivery to an automotive plant. Details to be confirmed.",
+    photo: photo("Project photo: robots", "Industrial robots secured on a flatbed", "/images/cargo/industrial-robots-flatbed.webp"),
   },
   {
-    title: "Production Line Equipment",
-    category: "Manufacturing",
-    text: "Conveyor and line equipment for a plant relocation. Example entry — replace with a real project.",
-    photo: photo("Project photo: line equipment", "Production line equipment ready for transport"),
+    title: "Structural Steel Arch",
+    category: "Construction",
+    text: "A long curved steel structure supported on a custom frame and strapped for transport. Details to be confirmed.",
+    photo: photo("Project photo: steel arch", "Curved structural steel on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
   },
 ];
 

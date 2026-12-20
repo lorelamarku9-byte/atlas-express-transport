@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function FleetPage() {
   return (
     <>
-      <PageHero
+      <PageHero photo={fleet.gallery[1]}
         eyebrow="Our fleet"
         title={<>{company.fleetSize} trucks. <span className="text-accent">One standard.</span></>}
         intro={fleet.summary}

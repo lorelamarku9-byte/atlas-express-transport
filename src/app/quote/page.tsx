@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Clock, FileText, Phone, ShieldCheck } from "lucide-react";
-import { company, isTBD } from "@/content/site";
+import { company, isTBD, services } from "@/content/site";
 import { QuoteForm } from "@/components/QuoteForm";
 import { PageHero, Value } from "@/components/ui";
 
@@ -20,7 +20,7 @@ const steps = [
 export default function QuotePage() {
   return (
     <>
-      <PageHero
+      <PageHero photo={services[3].photo}
         eyebrow="Request a quote"
         title={<>Request your <span className="text-accent">transportation quote</span></>}
         intro="The more we know about your cargo, the faster and more accurate your quote. Fields marked * are required."

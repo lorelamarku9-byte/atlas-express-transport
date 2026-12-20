@@ -106,7 +106,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden bg-ink pt-36 pb-20 text-white sm:pt-44 sm:pb-28">
       {photo?.src && (
-        <div className="absolute inset-0 opacity-40">
+        <div className="absolute inset-0 opacity-30">
           <PhotoBox photo={photo} className="h-full w-full" priority sizes="100vw" />
         </div>
       )}

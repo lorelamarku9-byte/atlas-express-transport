@@ -23,7 +23,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero
+      <PageHero photo={images.hero}
         eyebrow="About Atlas Express"
         title={<>Family-Owned.<br /><span className="text-accent">Built on Reliability.</span></>}
         intro={`A Michigan trucking company where the owners know every truck, every driver and every customer by name.`}

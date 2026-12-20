@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, MapPin } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { company, fleet, images, industries, projects, reasons, services } from "@/content/site";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
-import { ArrowLink, CTASection, PendingBadge, PhotoBox, SectionHeading, Value } from "@/components/ui";
+import { ArrowLink, CTASection, PendingBadge, PhotoBox, SectionHeading } from "@/components/ui";
 
 export default function Home() {
   return (
@@ -28,8 +28,11 @@ function Hero() {
     <section className="relative isolate overflow-hidden bg-ink text-white">
       {hasPhoto ? (
         <>
-          <PhotoBox photo={images.hero} className="absolute inset-0 -z-10" priority sizes="100vw" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/20" aria-hidden />
+          <div className="absolute inset-0 -z-10">
+            <PhotoBox photo={images.hero} className="h-full w-full" priority sizes="100vw" />
+          </div>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/10" aria-hidden />
+          <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent" aria-hidden />
         </>
       ) : (
         <>
@@ -246,22 +249,19 @@ function FleetShowcase() {
           </ArrowLink>
         </div>
         <div className="mt-14 grid gap-4 md:grid-cols-4 md:grid-rows-2">
-          {fleet.trucks.map((t, i) => (
+          {fleet.gallery.slice(0, 4).map((ph, i) => (
             <Reveal
-              key={t.name}
+              key={ph.label}
               delay={i * 80}
-              className={`group relative ${i === 0 ? "md:col-span-2 md:row-span-2" : i === 3 ? "md:col-span-2" : ""}`}
+              className={`group relative overflow-hidden ${i === 0 ? "md:col-span-2 md:row-span-2" : i === 3 ? "md:col-span-2" : ""}`}
             >
               <PhotoBox
-                photo={t.photo}
-                className={`h-full w-full ${i === 0 ? "aspect-[4/3] md:aspect-auto" : "aspect-[4/3]"}`}
+                photo={ph}
+                className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${i === 0 ? "aspect-[4/3] md:aspect-auto md:min-h-[28rem]" : "aspect-[4/3] md:aspect-auto md:h-full md:min-h-[13.5rem]"}`}
                 sizes="(min-width: 768px) 50vw, 100vw"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 to-transparent p-5">
-                <p className="display text-xl">{t.name}</p>
-                <p className="mt-1 text-sm text-mist">
-                  <Value v={t.type} />
-                </p>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-5">
+                <p className="display text-xl">{ph.label}</p>
               </div>
             </Reveal>
           ))}
@@ -329,9 +329,6 @@ function RecentProjects() {
                 <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-accent">{p.category}</p>
                 <h3 className="display mt-2 text-2xl">{p.title}</h3>
                 <p className="mt-2 text-steel">{p.text}</p>
-                <p className="mt-3 flex items-center gap-1.5 text-xs text-slate">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden /> Route details to be added
-                </p>
               </article>
             </Reveal>
           ))}

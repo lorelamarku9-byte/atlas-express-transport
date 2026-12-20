@@ -53,7 +53,8 @@ Unique titles and descriptions per page, canonical URLs, Open Graph tags, `sitem
 
 ## Content to confirm with the company
 
-- [ ] Phone number, business email, street address, ZIP
+- [x] Phone number and business email
+- [ ] Street address, ZIP
 - [ ] Business hours
 - [ ] Service area (do not overstate coverage)
 - [ ] USDOT and MC numbers (if approved for publication)
@@ -62,7 +63,8 @@ Unique titles and descriptions per page, canonical URLs, Open Graph tags, `sitem
 - [ ] Truck makes/models, trailer types, load capacity, deck dimensions, securement equipment
 - [ ] Insurance and safety information, certifications
 - [ ] Real project examples (the three on the homepage are examples)
-- [ ] Photos: hero, trucks, trailers, cargo, loading, team
+- [x] First set of cargo and truck photos
+- [ ] More photos: individual trucks, team, loading
 - [ ] Testimonials (optional)
 - [ ] Privacy policy review
 - [ ] Domain (check atlasexpresstransport.com / atlasexpresstransportllc.com)
