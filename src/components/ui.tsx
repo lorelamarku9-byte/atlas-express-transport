@@ -16,14 +16,6 @@ export function Value({ v, className = "" }: { v: Field; className?: string }) {
   );
 }
 
-export function PendingBadge() {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-sm border border-dashed border-amber bg-amber/15 px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider [color:#a86f00]">
-      Pending confirmation
-    </span>
-  );
-}
-
 /** Real photo via next/image when `src` is set, otherwise a labelled placeholder. */
 export function PhotoBox({
   photo,

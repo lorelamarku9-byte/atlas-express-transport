@@ -31,7 +31,7 @@ All business content lives in **`src/content/site.ts`**: phone, email, address, 
 
 - Unconfirmed values are written as `tbd("Phone number")`. On the site they show as an amber **"Confirm: …"** chip, so nothing made-up gets published.
 - To publish a real value, replace `tbd("...")` with a string, e.g. `phone: "(586) 555-0100"` and `phoneHref: "+15865550100"`. Click-to-call and click-to-email links, the footer and the structured data update automatically.
-- Services marked `confirmed: false` (Flatbed, Oversized) show a "Pending confirmation" badge. Set them to `true` once confirmed, or delete them.
+- Each service has a `confirmed` flag; only confirmed services are listed in the search-engine data.
 
 ## Adding photos
 
@@ -57,8 +57,9 @@ Unique titles and descriptions per page, canonical URLs, Open Graph tags, `sitem
 - [x] Street address, ZIP
 - [ ] Business hours
 - [ ] Service area (do not overstate coverage)
-- [x] USDOT, MC, KYU, CVED, CVOR numbers
-- [ ] Company story, founding year, years in business, owner names
+- [x] USDOT and MC numbers
+- [x] Founding year (2020)
+- [ ] Company story, owner names
 - [x] Flatbed confirmed
 - [ ] Oversized / permitted loads: confirm before marking as offered
 - [x] Trailer types (53' open flatbed, flatbed Conestoga, step-deck Conestoga)

@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { company, fleet, images, industries, projects, reasons, services } from "@/content/site";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
-import { ArrowLink, CTASection, PendingBadge, PhotoBox, SectionHeading } from "@/components/ui";
+import { ArrowLink, CTASection, PhotoBox, SectionHeading } from "@/components/ui";
 
 export default function Home() {
   return (
@@ -186,11 +186,6 @@ function ServicesOverview() {
                 </div>
                 <h3 className="display mt-6 text-2xl">{s.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-mist">{s.short}</p>
-                {!s.confirmed && (
-                  <div className="mt-4">
-                    <PendingBadge />
-                  </div>
-                )}
                 <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent">
                   Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>

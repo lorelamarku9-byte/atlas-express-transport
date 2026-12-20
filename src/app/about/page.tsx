@@ -35,8 +35,7 @@ export default function AboutPage() {
             <SectionHeading eyebrow="Our story" title="From one truck to a trusted fleet" />
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-steel">
               <p>
-                <Value v={{ tbd: true, label: "Founding year & how the company started" }} /> Atlas Express Transport
-                was founded in {company.city}, Michigan by a family with a simple idea: freight customers deserve a
+                Atlas Express Transport was founded in {company.foundedYear} in {company.city}, Michigan by a family with a simple idea: freight customers deserve a
                 carrier that picks up the phone, tells the truth and delivers on time.
               </p>
               <p>
@@ -96,8 +95,8 @@ export default function AboutPage() {
             </p>
             <dl className="mt-10 grid grid-cols-2 gap-6">
               <div className="border-l-4 border-accent pl-4">
-                <dt className="text-sm text-steel">Years in business</dt>
-                <dd className="display mt-1 text-3xl"><Value v={{ tbd: true, label: "Years" }} /></dd>
+                <dt className="text-sm text-steel">Founded</dt>
+                <dd className="display mt-1 text-3xl">{company.foundedYear}</dd>
               </div>
               <div className="border-l-4 border-accent pl-4">
                 <dt className="text-sm text-steel">Based in</dt>

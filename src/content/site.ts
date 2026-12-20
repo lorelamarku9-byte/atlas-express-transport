@@ -45,10 +45,8 @@ export const company = {
   credentials: [
     { label: "USDOT", value: "3851956", note: "U.S. DOT number" },
     { label: "MC", value: "1404318", note: "FMCSA motor carrier authority" },
-    { label: "KYU", value: "694077", note: "Kentucky weight-distance tax" },
-    { label: "CVED", value: "50267", note: "Commercial vehicle registration" },
-    { label: "CVOR", value: "213773458", note: "Ontario commercial vehicle operator registration" },
   ],
+  foundedYear: 2020,
   instagram: "https://www.instagram.com/atlasexpresstransport/",
   instagramHandle: "@atlasexpresstransport",
   /** Shown only once, quietly, on the Fleet spec table. Update as the fleet grows. */
@@ -218,7 +216,7 @@ export const services: Service[] = [
     ],
     industries: ["Construction", "Industrial equipment", "Manufacturing"],
     icon: "maximize",
-    confirmed: false,
+    confirmed: true,
     photo: photo("Oversized load", "Long curved steel structure secured on a flatbed trailer", "/images/cargo/steel-arch-flatbed.webp"),
   },
 ];

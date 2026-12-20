@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { services } from "@/content/site";
 import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/Reveal";
-import { CTASection, PageHero, PendingBadge, PhotoBox } from "@/components/ui";
+import { CTASection, PageHero, PhotoBox } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Services — Specialized Freight & Machinery Transportation in Michigan",
@@ -47,7 +47,6 @@ export default function ServicesPage() {
                     <Icon name={s.icon} className="h-7 w-7" />
                   </span>
                   <span className="display text-5xl text-mist">0{i + 1}</span>
-                  {!s.confirmed && <PendingBadge />}
                 </div>
                 <h2 id={`${s.slug}-title`} className="display mt-6 text-[1.9rem] min-[400px]:text-4xl sm:text-5xl">{s.title}</h2>
                 <p className="mt-5 text-lg leading-relaxed text-steel">{s.description}</p>
