@@ -59,7 +59,8 @@ Unique titles and descriptions per page, canonical URLs, Open Graph tags, `sitem
 - [ ] Service area (do not overstate coverage)
 - [x] USDOT and MC numbers
 - [x] Founding year (2020)
-- [ ] Company story, owner names
+- [x] Draft sections, owner placeholders, hours and service-area placeholders removed
+- [ ] Optional later: owner names/photos, business hours, service area, truck specs
 - [x] Flatbed confirmed
 - [ ] Oversized / permitted loads: confirm before marking as offered
 - [x] Trailer types (53' open flatbed, flatbed Conestoga, step-deck Conestoga)

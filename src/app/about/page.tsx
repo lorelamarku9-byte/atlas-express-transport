@@ -4,7 +4,7 @@ import { ArrowRight, Award, Handshake, ShieldCheck, Timer } from "lucide-react";
 import { company, fleet, images } from "@/content/site";
 import { FullLogo } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
-import { CTASection, PageHero, PhotoBox, SectionHeading, Value } from "@/components/ui";
+import { CTASection, PageHero, PhotoBox, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About Us — Family-Owned Trucking in Macomb, MI",
@@ -42,9 +42,6 @@ export default function AboutPage() {
                 Today we run a growing fleet serving manufacturers, automotive suppliers,
                 industrial businesses and logistics partners. We’ve grown by doing specialized work well — and we’ve
                 stayed family-run so every customer still gets the same personal attention.
-              </p>
-              <p className="text-sm text-slate">
-                Draft copy — the company story will be finalized with the Atlas Express team.
               </p>
             </div>
           </Reveal>
@@ -107,26 +104,21 @@ export default function AboutPage() {
                 <dd className="mt-1 font-semibold">{company.usdot as string} / {company.mc as string}</dd>
               </div>
               <div className="border-l-4 border-accent pl-4">
-                <dt className="text-sm text-steel">Insurance</dt>
-                <dd className="mt-1"><Value v={{ tbd: true, label: "Cargo / liability coverage" }} /></dd>
+                <dt className="text-sm text-steel">Trailers</dt>
+                <dd className="mt-1 font-semibold">53′ flatbed, Conestoga &amp; step-deck</dd>
               </div>
             </dl>
           </Reveal>
           <Reveal delay={150}>
-            <p className="eyebrow mb-4">Meet the owners</p>
-            <div className="grid gap-6 sm:grid-cols-2">
-              {["Owner", "Co-owner / Operations"].map((role) => (
-                <div key={role}>
-                  <PhotoBox
-                    photo={{ src: null, label: `${role} portrait`, alt: `${role} of Atlas Express Transport` }}
-                    className="aspect-[3/4] w-full"
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                  />
-                  <p className="display mt-4 text-xl"><Value v={{ tbd: true, label: "Name" }} /></p>
-                  <p className="text-sm text-steel">{role}</p>
-                </div>
-              ))}
-            </div>
+            <PhotoBox
+              photo={{
+                src: "/images/cargo/atlas-flatbed-electrical-cabinets.webp",
+                label: "Plant equipment load",
+                alt: "Atlas Express flatbed loaded with industrial electrical cabinets",
+              }}
+              className="aspect-[4/5] w-full"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+            />
           </Reveal>
         </div>
       </section>

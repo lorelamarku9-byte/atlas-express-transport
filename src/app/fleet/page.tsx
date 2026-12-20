@@ -52,7 +52,7 @@ export default function FleetPage() {
       <section className="bg-ink py-20 text-white sm:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2">
           <div>
-            <SectionHeading light eyebrow="Specifications" title="Fleet capabilities" intro="Exact specifications are being confirmed. Contact us with your load details and we’ll confirm fit before quoting." />
+            <SectionHeading light eyebrow="Specifications" title="Fleet capabilities" intro="Send us your load details and we’ll confirm the right trailer and securement before quoting." />
             <ul className="mt-10 space-y-3">
               {fleet.capabilities.map((c) => (
                 <li key={c} className="flex gap-3 text-mist">

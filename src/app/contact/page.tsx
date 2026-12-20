@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, AtSign, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowRight, AtSign, Mail, MapPin, Phone } from "lucide-react";
 import { company, fleet, isTBD, text } from "@/content/site";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero, SectionHeading, Value } from "@/components/ui";
@@ -38,7 +38,6 @@ export default function ContactPage() {
         </address>
       ),
     },
-    { icon: Navigation, title: "Service area", body: <Value v={company.serviceArea} /> },
     {
       icon: AtSign,
       title: "Instagram",
@@ -59,7 +58,7 @@ export default function ContactPage() {
       />
 
       <section className="relative z-10 -mt-10">
-        <ul className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <ul className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {cards.map((c) => (
             <li key={c.title} className="border-t-4 border-accent bg-white p-6 shadow-lg">
               <c.icon className="h-7 w-7 text-accent" aria-hidden />
@@ -82,17 +81,6 @@ export default function ContactPage() {
             <ContactForm />
           </div>
           <div className="space-y-8 lg:col-span-5">
-            <div className="bg-ink p-8 text-white">
-              <h2 className="display flex items-center gap-3 text-2xl"><Clock className="h-6 w-6 text-accent" aria-hidden /> Business hours</h2>
-              <dl className="mt-6 divide-y divide-white/10">
-                {company.hours.map((h) => (
-                  <div key={h.days} className="flex justify-between gap-4 py-3">
-                    <dt className="text-mist">{h.days}</dt>
-                    <dd><Value v={h.time} /></dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
             <div className="border-t-4 border-accent bg-white p-8 shadow-sm">
               <h2 className="display text-2xl">Authority &amp; registration</h2>
               <dl className="mt-5 divide-y divide-mist">

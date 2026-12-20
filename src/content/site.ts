@@ -321,11 +321,8 @@ export const fleet = {
     { label: "Fleet", value: company.fleetSize as Field },
     { label: "Trailer length", value: "53 ft" as Field },
     { label: "Trailer types", value: "Open flatbed · Flatbed Conestoga · Step-deck Conestoga" as Field },
-    { label: "Max legal load", value: tbd("Load capacity (lbs)") as Field },
-    { label: "Deck width", value: tbd("Deck width") as Field },
-    { label: "Max load height", value: tbd("Max cargo height") as Field },
-    { label: "Truck types", value: tbd("Truck make / model") as Field },
-    { label: "Securement equipment", value: tbd("Straps / chains / tarps etc.") as Field },
+    { label: "Securement", value: "Chains, straps, binders & tarps" as Field },
+    { label: "Authority", value: "USDOT 3851956 · MC 1404318" as Field },
   ],
   trailers: [
     {
@@ -367,19 +364,19 @@ export const projects = [
   {
     title: "Precision Rotor Shaft",
     category: "Industrial Machinery",
-    text: "A large machined rotor shaft cribbed, chained and strapped for a plant-to-plant move. Details to be confirmed.",
+    text: "A large machined rotor shaft cribbed, chained and strapped for a plant-to-plant move.",
     photo: photo("Project photo: rotor shaft", "Machined rotor shaft secured on a flatbed", "/images/cargo/rotor-shaft-flatbed.webp"),
   },
   {
     title: "Industrial Robots",
     category: "Automotive",
-    text: "A full row of industrial robots secured on a flatbed for delivery to an automotive plant. Details to be confirmed.",
+    text: "A full row of industrial robots secured on a flatbed for delivery to an automotive plant.",
     photo: photo("Project photo: robots", "Industrial robots secured on a flatbed", "/images/cargo/industrial-robots-flatbed.webp"),
   },
   {
     title: "Structural Steel Arch",
     category: "Construction",
-    text: "A long curved steel structure supported on a custom frame and strapped for transport. Details to be confirmed.",
+    text: "A long curved steel structure supported on a custom frame and strapped for transport.",
     photo: photo("Project photo: steel arch", "Curved structural steel on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
   },
 ];
