@@ -37,7 +37,12 @@ export async function handleSubmission<T extends z.ZodType>(
   try {
     await sendLeadEmail({ ...toEmail(parsed.data, reference), attachments });
   } catch (e) {
-    const why = e instanceof MailerNotConfigured ? "mailer not configured" : e instanceof Error ? e.message : "unknown";
+    const info = e as { code?: string; responseCode?: number; command?: string };
+    const detail = [info.code, info.responseCode, info.command].filter(Boolean).join(" ");
+    const why =
+      e instanceof MailerNotConfigured
+        ? "mailer not configured (SMTP_USER / SMTP_PASS missing in this deployment)"
+        : `${detail ? `[${detail}] ` : ""}${e instanceof Error ? e.message : "unknown"}`;
     console.error(`[${kind}] ${reference} email failed: ${why}`);
     return NextResponse.json({ ok: false, error: SEND_FAILED }, { status: 502 });
   }
