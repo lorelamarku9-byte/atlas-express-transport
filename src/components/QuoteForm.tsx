@@ -6,7 +6,7 @@ import { postForm } from "@/lib/post";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, FileUp, Loader2, Paperclip, X } from "lucide-react";
 import { cargoTypes, services } from "@/content/site";
-import { ACCEPTED_FILES, MAX_FILE_MB, quoteSchema, type QuoteInput, now } from "@/lib/schemas";
+import { ACCEPTED_FILES, MAX_FILES, MAX_TOTAL_MB, quoteSchema, type QuoteInput, now } from "@/lib/schemas";
 import { FormSection, Honeypot, SelectField, TextArea, TextField } from "./form-fields";
 
 type Status = { kind: "idle" } | { kind: "error"; message: string } | { kind: "success"; reference: string };
@@ -37,16 +37,21 @@ export function QuoteForm() {
 
   const onFiles = (list: FileList | null) => {
     if (!list) return;
+    setFileError(null);
     const next = [...files];
+    let total = next.reduce((n, f) => n + f.size, 0);
     for (const f of Array.from(list)) {
-      if (f.size > MAX_FILE_MB * 1024 * 1024) {
-        setFileError(`${f.name} is larger than ${MAX_FILE_MB} MB.`);
-        continue;
-      }
-      if (next.length >= 10) {
-        setFileError("You can attach up to 10 files.");
+      if (next.length >= MAX_FILES) {
+        setFileError(`You can attach up to ${MAX_FILES} files.`);
         break;
       }
+      if (total + f.size > MAX_TOTAL_MB * 1024 * 1024) {
+        setFileError(
+          `${f.name} would go over the ${MAX_TOTAL_MB} MB total. Please email larger files to operations@atlasexpresstransport.com.`,
+        );
+        continue;
+      }
+      total += f.size;
       next.push(f);
     }
     setFiles(next);
@@ -55,8 +60,10 @@ export function QuoteForm() {
   const onSubmit = async (data: QuoteInput) => {
     setStatus({ kind: "idle" });
     try {
-      // Prototype: only file names are sent. Phase 2 uploads files to storage / attaches to the email.
-      const json = await postForm("/api/quote", { ...data, attachments: files.map((f) => f.name) });
+      const body = new FormData();
+      body.append("payload", JSON.stringify(data));
+      files.forEach((f) => body.append("files", f, f.name));
+      const json = await postForm("/api/quote", body);
       if (!json.ok) throw new Error(json.error ?? "Something went wrong.");
       setStatus({ kind: "success", reference: json.reference ?? "" });
       reset({ startedAt: now(), website: "", cargoType: "" });
@@ -121,7 +128,7 @@ export function QuoteForm() {
           >
             <FileUp className="h-8 w-8 text-accent" aria-hidden />
             <span className="font-semibold">Click to upload files</span>
-            <span className="text-xs text-slate">Images, PDF, Word or Excel · up to {MAX_FILE_MB} MB each · max 10 files</span>
+            <span className="text-xs text-slate">Images, PDF, Word or Excel · up to {MAX_TOTAL_MB} MB in total · max {MAX_FILES} files</span>
             <input
               id="attachments"
               type="file"

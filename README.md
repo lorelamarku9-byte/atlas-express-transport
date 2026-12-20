@@ -44,7 +44,11 @@ The logo files in `public/images/logo/` were extracted from the supplied logo PD
 ## Forms
 
 - Validation: `react-hook-form` + `zod` (`src/lib/schemas.ts`), with the same schemas checked on the server.
-- Submission: `POST /api/quote` and `POST /api/contact` validate and return a reference number. **Prototype only: submissions are logged, not emailed.** Phase 2: add email delivery (e.g. Resend) in `src/lib/submit.ts`, plus file upload storage.
+- Submission: `POST /api/quote` (multipart, with attachments up to 4 MB total / 10 files) and `POST /api/contact` (JSON) validate, then email the request to the company mailbox over SMTP (`src/lib/mailer.ts`). Reply-To is the customer's address. If sending fails, the visitor sees an error with the phone number. The site never shows false success.
+- **Email settings** (Vercel → Project → Settings → Environment Variables, then Redeploy):
+  - `SMTP_USER` — operations@atlasexpresstransport.com
+  - `SMTP_PASS` — that mailbox's password
+  - optional: `SMTP_HOST` (default `smtpout.secureserver.net`; use `smtpout.europe.secureserver.net` for a Europe-region GoDaddy account), `SMTP_PORT` (default 465; 587 for STARTTLS), `MAIL_TO` (default: `SMTP_USER`)
 - Spam protection: a hidden honeypot field and a minimum time-to-submit check. Consider adding Cloudflare Turnstile at launch.
 
 ## SEO

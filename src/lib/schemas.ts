@@ -28,7 +28,6 @@ export const quoteSchema = z.object({
   pickupDate: z.string().trim().optional().or(z.literal("")),
   requirements: z.string().trim().max(2000).optional().or(z.literal("")),
   notes: z.string().trim().max(2000).optional().or(z.literal("")),
-  attachments: z.array(z.string().max(200)).max(10).optional(), // file names only in the prototype
   consent: z.literal(true, { message: "Please agree so we can contact you about your quote" }),
   ...antiSpam,
 });
@@ -45,7 +44,8 @@ export const contactSchema = z.object({
 export type ContactInput = z.infer<typeof contactSchema>;
 
 export const MIN_FILL_MS = 3000;
-export const MAX_FILE_MB = 10;
+export const MAX_TOTAL_MB = 4;
+export const MAX_FILES = 10;
 export const ACCEPTED_FILES = ".jpg,.jpeg,.png,.webp,.heic,.pdf,.doc,.docx,.xls,.xlsx";
 
 /** Timestamp helper (kept out of components for the React purity lint rule). */
