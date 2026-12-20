@@ -112,7 +112,7 @@ export default function AboutPage() {
           <Reveal delay={150}>
             <PhotoBox
               photo={{
-                src: "/images/cargo/atlas-flatbed-electrical-cabinets.webp",
+                src: "/images/cargo/atlas-equipment-load-plant.webp",
                 label: "Plant equipment load",
                 alt: "Atlas Express flatbed loaded with industrial electrical cabinets",
               }}

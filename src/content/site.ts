@@ -90,9 +90,9 @@ export const images = {
     "/images/fleet/atlas-fleet-lineup.webp",
   ),
   intro: photo(
-    "Machinery secured on a flatbed",
-    "Large machined rotor shaft strapped down on a flatbed trailer inside a plant",
-    "/images/cargo/rotor-shaft-flatbed.webp",
+    "Machinery secured for transport",
+    "Industrial injection molding machine chained down on a trailer at a loading dock",
+    "/images/work/injection-molding-machine.webp",
   ),
 };
 
@@ -148,7 +148,7 @@ export const services: Service[] = [
     industries: ["Manufacturing", "Industrial equipment", "Construction"],
     icon: "cog",
     confirmed: true,
-    photo: photo("Industrial machine on trailer", "Machined rotor shaft secured with straps and chains on a flatbed", "/images/cargo/rotor-shaft-flatbed.webp"),
+    photo: photo("Industrial machine on trailer", "Injection molding machine chained down on a trailer at a loading dock", "/images/work/injection-molding-machine.webp"),
   },
   {
     slug: "automotive-equipment",
@@ -184,7 +184,7 @@ export const services: Service[] = [
     industries: ["Manufacturing", "Industrial equipment", "Automotive"],
     icon: "factory",
     confirmed: true,
-    photo: photo("Manufacturing equipment delivery", "Atlas Express flatbed loaded with industrial electrical cabinets and crated equipment inside a plant", "/images/cargo/atlas-flatbed-electrical-cabinets.webp"),
+    photo: photo("Manufacturing equipment delivery", "Atlas Express flatbed loaded with industrial electrical cabinets and crated equipment inside a plant", "/images/cargo/atlas-equipment-load-plant.webp"),
   },
   {
     slug: "flatbed",
@@ -218,7 +218,7 @@ export const services: Service[] = [
     industries: ["Construction", "Industrial equipment", "Manufacturing"],
     icon: "maximize",
     confirmed: true,
-    photo: photo("Oversized load", "Long curved steel structure secured on a flatbed trailer", "/images/cargo/steel-arch-flatbed.webp"),
+    photo: photo("Oversized load", "Curved steel arch structure strapped on an Atlas Express flatbed trailer", "/images/cargo/atlas-steel-arch-trailer.webp"),
   },
 ];
 
@@ -277,7 +277,7 @@ export const industries = [
       "From raw materials inbound to finished machinery outbound, we support manufacturers with dependable transportation that keeps lines running and customers supplied.",
     needs: ["New equipment deliveries", "Plant relocations", "Finished product shipments", "Molds and dies"],
     icon: "factory",
-    photo: photo("Manufacturing industry load", "Industrial cabinets and crated parts strapped on an Atlas Express flatbed", "/images/cargo/atlas-flatbed-electrical-cabinets.webp"),
+    photo: photo("Manufacturing industry load", "Industrial cabinets and crated parts strapped on an Atlas Express flatbed", "/images/cargo/atlas-equipment-load-plant.webp"),
   },
   {
     slug: "industrial-machinery",
@@ -287,7 +287,7 @@ export const industries = [
       "Machinery dealers, rebuilders and end users trust us to move equipment that is heavy, expensive and often irreplaceable — loaded carefully and secured properly.",
     needs: ["Proper securement and protection", "Coordination with riggers", "Dealer-to-customer deliveries", "Auction and used-equipment pickups"],
     icon: "cog",
-    photo: photo("Industrial machinery load", "Heavy rotor shaft secured for transport", "/images/cargo/rotor-shaft-flatbed.webp"),
+    photo: photo("Industrial machinery load", "Injection molding machine secured with chains for transport", "/images/work/injection-molding-machine.webp"),
   },
   {
     slug: "construction",
@@ -297,7 +297,7 @@ export const industries = [
       "Job sites need materials and equipment delivered when the crew is ready for them. We haul construction materials, components and equipment to sites across the region.",
     needs: ["Job-site deliveries", "Structural materials", "Equipment moves", "Scheduled drop windows"],
     icon: "hardhat",
-    photo: photo("Construction materials load", "Structural steel arch secured on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
+    photo: photo("Construction materials load", "Structural steel arch secured on a flatbed", "/images/cargo/atlas-steel-arch-trailer.webp"),
   },
   {
     slug: "logistics",
@@ -350,10 +350,10 @@ export const fleet = {
     photo("The fleet", "Atlas Express trucks lined up at sunset", "/images/fleet/atlas-fleet-lineup.webp"),
     photo("On the road", "Atlas Express trailer with branded tarp on a tree-lined highway", "/images/hero/atlas-trailer-on-the-road.webp"),
     photo("Tarped load", "Atlas Express truck with tarped load", "/images/fleet/atlas-tarped-trailer-city.webp"),
-    photo("Plant equipment load", "Atlas Express flatbed with strapped industrial cabinets inside a plant", "/images/cargo/atlas-flatbed-electrical-cabinets.webp"),
-    photo("Machinery securement", "Rotor shaft secured with straps and chains", "/images/cargo/rotor-shaft-flatbed.webp"),
+    photo("Plant equipment load", "Atlas Express flatbed with strapped industrial cabinets inside a plant", "/images/cargo/atlas-equipment-load-plant.webp"),
+    photo("Machinery securement", "Injection molding machine secured with chains and binders", "/images/work/injection-molding-machine.webp"),
     photo("Industrial robots", "Industrial robots secured on a flatbed", "/images/cargo/industrial-robots-flatbed.webp"),
-    photo("Steel structure", "Curved steel structure on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
+    photo("Steel structure", "Curved steel structure on a flatbed", "/images/cargo/atlas-steel-arch-trailer.webp"),
   ],
 };
 
@@ -363,10 +363,10 @@ export const fleet = {
 
 export const projects = [
   {
-    title: "Precision Rotor Shaft",
+    title: "Injection Molding Machine",
     category: "Industrial Machinery",
-    text: "A large machined rotor shaft cribbed, chained and strapped for a plant-to-plant move.",
-    photo: photo("Project photo: rotor shaft", "Machined rotor shaft secured on a flatbed", "/images/cargo/rotor-shaft-flatbed.webp"),
+    text: "A full-size injection molding machine chained down at the dock, with the Conestoga tarp rolled back for loading.",
+    photo: photo("Project photo: injection molding machine", "Injection molding machine chained on a trailer at a loading dock", "/images/work/injection-molding-machine.webp"),
   },
   {
     title: "Industrial Robots",
@@ -378,7 +378,7 @@ export const projects = [
     title: "Structural Steel Arch",
     category: "Construction",
     text: "A long curved steel structure supported on a custom frame and strapped for transport.",
-    photo: photo("Project photo: steel arch", "Curved structural steel on a flatbed", "/images/cargo/steel-arch-flatbed.webp"),
+    photo: photo("Project photo: steel arch", "Curved structural steel on a flatbed", "/images/cargo/atlas-steel-arch-trailer.webp"),
   },
 ];
 
