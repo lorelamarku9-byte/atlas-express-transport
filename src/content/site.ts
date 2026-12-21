@@ -31,8 +31,6 @@ export const company = {
   /** E.164 for tel: links, e.g. "+15865550100" */
   phoneHref: "+15862465821" as Field,
   email: "operations@atlasexpresstransport.com" as Field,
-  streetAddress: "52717 Paint Creek Dr" as Field,
-  postalCode: "48042" as Field,
   hours: [
     { days: "Monday – Friday", time: tbd("Weekday hours") as Field },
     { days: "Saturday", time: tbd("Saturday hours") as Field },

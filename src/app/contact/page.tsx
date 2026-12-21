@@ -33,10 +33,9 @@ export default function ContactPage() {
       icon: MapPin,
       title: "Location",
       body: (
-        <address className="not-italic">
-          <Value v={company.streetAddress} /><br />
-          {company.city}, {company.stateCode} <Value v={company.postalCode} />
-        </address>
+        <p>
+          {company.city}, {company.state}
+        </p>
       ),
     },
     {
@@ -96,20 +95,14 @@ export default function ContactPage() {
                 ))}
               </dl>
             </div>
-            <div className="overflow-hidden bg-white shadow-sm">
-              <iframe
-                title="Map: 52717 Paint Creek Dr, Macomb, MI 48042"
-                src="https://www.google.com/maps?q=52717+Paint+Creek+Dr,+Macomb,+MI+48042&z=13&output=embed"
-                className="h-80 w-full border-0 grayscale-[30%]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <div className="flex flex-wrap items-center justify-between gap-3 p-5">
-                <p className="text-sm text-steel">52717 Paint Creek Dr, Macomb, MI 48042</p>
-                <Link href="/quote" className="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wider text-accent">
-                  Request a quote <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-              </div>
+            <div className="bg-ink p-8 text-white">
+              <h2 className="display text-2xl">Need a price?</h2>
+              <p className="mt-3 text-mist">
+                Send pickup, delivery and cargo details through the quote form and we’ll get back to you with a clear, honest quote.
+              </p>
+              <Link href="/quote" className="btn btn-primary mt-6">
+                Request a quote <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
             </div>
           </div>
         </div>

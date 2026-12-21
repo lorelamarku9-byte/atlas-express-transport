@@ -57,8 +57,6 @@ function jsonLd() {
       addressLocality: company.city,
       addressRegion: company.stateCode,
       addressCountry: "US",
-      ...(isTBD(company.streetAddress) ? {} : { streetAddress: text(company.streetAddress) }),
-      ...(isTBD(company.postalCode) ? {} : { postalCode: text(company.postalCode) }),
     },
     foundingDate: company.foundedDate,
     sameAs: [company.instagram],
